@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moh Qoerul Anwar — Full Stack Developer & IT Specialist</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Konfigurasi Kustom Tailwind untuk Warna Navy Blue & Gold -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#F0F4F8',
+                            100: '#D9E2EC',
+                            700: '#1E3A5F',
+                            800: '#102A43',
+                            900: '#0A192F', // Primary Navy
+                            950: '#060F1D',
+                        },
+                        gold: {
+                            100: '#FEF9C3',
+                            300: '#FDE047',
+                            400: '#EAB308',
+                            500: '#D4AF37', // Primary Metallic Gold
+                            600: '#B48E24', // Hover Gold
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(10, 25, 47, 0.08)',
+                        'gold-glow': '0 10px 25px -5px rgba(212, 175, 55, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar & Efek Halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0A192F;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-slate-200/70 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Brand -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center text-gold-500 font-display font-extrabold text-xl border border-gold-500/30 shadow-sm group-hover:scale-105 transition-transform">
+                        QA
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-navy-900 text-lg leading-tight tracking-tight">Qoerul Anwar</span>
+                        <span class="text-[11px] font-medium text-gold-600 uppercase tracking-widest">Portfolio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-navy-900 transition-colors">Tentang Saya</a>
+                    <a href="#experience" class="hover:text-navy-900 transition-colors">Pengalaman & Proyek</a>
+                    <a href="#skills" class="hover:text-navy-900 transition-colors">Keahlian</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-navy-900 text-white hover:bg-navy-800 border border-navy-900 hover:border-gold-500 transition-all shadow-sm flex items-center gap-2">
+                        <span>Hubungi Saya</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-gold-500"></i>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-navy-900 hover:bg-slate-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#about" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Tentang Saya</a>
+            <a href="#experience" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Pengalaman & Proyek</a>
+            <a href="#skills" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Keahlian</a>
+            <a href="#contact" class="block px-4 py-2.5 mt-2 rounded-lg text-sm font-semibold text-center bg-navy-900 text-gold-500">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70">
+        <!-- Dekorasi Aksen Latar Minimalis -->
+        <div class="absolute top-24 right-0 -mr-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 w-80 h-80 rounded-full bg-navy-900/5 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Kolom Kiri: Tagline, Intro & CTA -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/5 border border-navy-900/10 text-navy-900 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+                        Tersedia untuk Peluang Full-Time & Proyek
+                    </div>
+
+                    <!-- Headline & Tagline -->
+                    <div class="space-y-3">
+                        <p class="text-sm sm:text-base font-semibold text-gold-600 uppercase tracking-widest">
+                            Moh Qoerul Anwar
+                        </p>
+                        <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-navy-900 leading-[1.15] tracking-tight">
+                            Membangun Solusi Digital <span class="text-transparent bg-clip-text bg-gradient-to-r from-navy-900 via-navy-700 to-gold-600">Mobile & Web</span> yang Berdampak Nyata.
+                        </h1>
+                    </div>
+
+                    <!-- Sub-tagline / Deskripsi Singkat -->
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3.82). Berpengalaman merancang aplikasi skala publik end-to-end dengan <strong class="text-navy-900 font-semibold">Flutter, Laravel, REST API & MySQL</strong> yang telah resmi diimplementasikan di industri.
+                    </p>
+
+                    <!-- Call To Action (CTA) Buttons -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#experience" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition-all shadow-lg shadow-navy-900/20 flex items-center justify-center gap-2.5 group">
+                            <span>Lihat Proyek & Pengalaman</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-gold-500 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white text-navy-900 font-semibold text-sm border-2 border-navy-900/15 hover:border-gold-500 hover:bg-gold-500/5 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-gold-600"></i>
+                            <span>Diskusi Kolaborasi</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Pencapaian Singkat -->
+                    <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">3.82<span class="text-gold-500 text-lg">/4.0</span></p>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">IPK D3 Informatika</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Play Store</p>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">Aplikasi Rilis Resmi</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">End-to-End</p>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">Mobile, Web & IT Support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Foto Profil Formal dengan Bingkai Navy & Gold -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group max-w-[320px] sm:max-w-[360px] w-full">
+                        <!-- Aksen Bingkai Geometris Gold di Belakang -->
+                        <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-navy-900 via-navy-800 to-gold-500 opacity-90 rotate-2 group-hover:rotate-3 transition-transform duration-500"></div>
+                        <div class="absolute -inset-3 rounded-3xl border-2 border-gold-500/40 -rotate-2 group-hover:-rotate-1 transition-transform duration-500"></div>
+                        
+                        <!-- Kontainer Foto -->
+                        <div class="relative rounded-2xl overflow-hidden bg-navy-900 shadow-2xl border-4 border-white aspect-[3/4]">
+                            <!-- Menggunakan file foto yang diunggah pengguna dengan fallback profesional -->
+                            <img 
+                            src="qoerul.jpeg" 
+                            alt="Foto Profil Moh Qoerul Anwar"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80';"
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <!-- Overlay Gradient Bawah pada Foto -->
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/60 to-transparent p-5 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-display font-bold text-base tracking-wide">Moh Qoerul Anwar</p>
+                                        <p class="text-xs text-gold-400 font-medium">Full Stack Developer & IT Support</p>
+                                    </div>
+                                    <span class="w-9 h-9 rounded-full bg-gold-500/20 border border-gold-500/50 flex items-center justify-center text-gold-400">
+                                        <i data-lucide="code-2" class="w-4 h-4"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card Pencapaian Utama -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-white p-3.5 rounded-2xl shadow-soft border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-navy-900">Banyu Digital PDAM</p>
+                                <p class="text-[11px] text-slate-500">Diresmikan Bupati Indramayu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ME SECTION ================= -->
+    <section id="about" class="py-20 bg-white border-y border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Ringkasan Profil -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Tentang Saya</span>
+                        <h2 class="font-display text-3xl font-extrabold text-navy-900 mt-1">
+                            Perpaduan Keahlian Teknis, Kepemimpinan & Ketelitian Data
+                        </h2>
+                        <div class="w-16 h-1 bg-gold-500 rounded-full mt-3"></div>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed text-base">
+                        Saya adalah lulusan baru <strong>D3 Teknik Informatika dari Politeknik Negeri Indramayu</strong> dengan keahlian utama dalam pengembangan perangkat lunak (Mobile & Web) menggunakan <strong>Flutter, Laravel, REST API, dan MySQL</strong>, serta pemeliharaan dan perbaikan perangkat keras komputer (PC).
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-base">
+                        Memiliki rekam jejak nyata dalam merancang aplikasi layanan publik skala besar, salah satunya adalah <strong>'Banyu Digital'</strong> untuk Perumdam Tirta Darma Ayu Indramayu yang resmi dirilis di Google Play Store dan diresmikan langsung oleh Bupati Indramayu. Selain kemampuan teknis, saya aktif berorganisasi sebagai <strong>Wakil Ketua Himpunan</strong> dan <strong>Humas Komunitas Mahasiswa Pencinta Alam Polindra</strong>, serta terbiasa berkolaborasi tim menggunakan Git/GitHub.
+                    </p>
+
+                    <!-- Info Cepat -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Domisili</p>
+                                <p class="text-sm font-semibold text-navy-900">Pasekan, Kab. Indramayu, Jawa Barat</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Fokus Peran</p>
+                                <p class="text-sm font-semibold text-navy-900">Full Stack, Mobile/Web Dev & IT Support</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pendidikan & Sertifikasi -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Card Pendidikan -->
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-7 shadow-soft relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-bl-full pointer-events-none"></div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">Riwayat Pendidikan</h3>
+                        </div>
+
+                        <div class="space-y-5 relative border-l-2 border-gold-500/40 pl-5 ml-2">
+                            <div class="relative">
+                                <span class="w-3 h-3 rounded-full bg-gold-500 absolute -left-[27px] top-1.5 ring-4 ring-navy-900"></span>
+                                <span class="text-xs font-semibold text-gold-400">2023 — 2026</span>
+                                <h4 class="font-bold text-base mt-0.5">Politeknik Negeri Indramayu</h4>
+                                <p class="text-sm text-slate-300">D3 Teknik Informatika • <span class="text-gold-400 font-semibold">IPK 3.82</span></p>
+                            </div>
+                            <div class="relative">
+                                <span class="w-3 h-3 rounded-full bg-slate-400 absolute -left-[27px] top-1.5 ring-4 ring-navy-900"></span>
+                                <span class="text-xs font-semibold text-slate-400">2020 — 2023</span>
+                                <h4 class="font-bold text-base mt-0.5">SMK Negeri 2 Indramayu</h4>
+                                <p class="text-sm text-slate-300">Rekayasa Perangkat Lunak • Nilai 83</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Sertifikasi & Pelatihan -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <i data-lucide="badge-check" class="w-5 h-5 text-gold-600"></i>
+                            <h3 class="font-display font-bold text-base text-navy-900">Sertifikasi & Pelatihan</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-200/70">
+                                <div>
+                                    <p class="font-semibold text-navy-900">TOEFL Certification</p>
+                                    <p class="text-xs text-slate-500">Daily Bahasa Inggris</p>
+                                </div>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-navy-900 text-gold-400 shrink-0">2026–2027</span>
+                            </li>
+                            <li class="flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="font-semibold text-navy-900">The AI Revolution: Mentalitas Adaptif di Era Disrupsi</p>
+                                    <p class="text-xs text-slate-500">Codepolitan • Teknologi Informasi & Komunikasi</p>
+                                </div>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 shrink-0">Apr 2026</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EXPERIENCE & PROJECTS (GRID CARD) ================= -->
+    <section id="experience" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header + Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Rekam Jejak & Karya</span>
+                    <h2 class="font-display text-3xl font-extrabold text-navy-900 mt-1">
+                        Pengalaman Kerja & Proyek Unggulan
+                    </h2>
+                    <div class="w-16 h-1 bg-gold-500 rounded-full mt-3"></div>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-sm self-start">
+                    <button onclick="filterCards('all', this)" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white transition-all">
+                        Semua (6)
+                    </button>
+                    <button onclick="filterCards('work', this)" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all">
+                        Pengalaman Kerja
+                    </button>
+                    <button onclick="filterCards('project', this)" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all">
+                        Proyek & Pencapaian
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Cards Container -->
+            <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- CARD 1: PROYEK & PENGALAMAN UTAMA (BANYU DIGITAL) -->
+                <article data-category="work project" class="portfolio-card group bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500 shadow-soft transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-navy-900 via-gold-500 to-navy-900"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-gold-500/15 text-gold-600 border border-gold-500/30">
+                                ★ Proyek & Kerja Utama
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">Jul 2025 – Jan 2026</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-gold-600 transition-colors">
+                            Full Stack Developer — Aplikasi 'Banyu Digital'
+                        </h3>
+                        <p class="text-xs font-semibold text-navy-700 mt-1">
+                            Perumdam Tirta Darma Ayu Indramayu
+                        </p>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Merancang dan membangun sistem aplikasi layanan pelanggan PDAM (pengaduan, pendaftaran baru, pembayaran online) secara <em>end-to-end</em>. Resmi dirilis di Google Play Store dan diresmikan langsung oleh Bupati Indramayu pada 5 Mei 2026.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Flutter</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Laravel</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">REST API</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">MySQL</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Git/GitHub</span>
+                    </div>
+                </article>
+
+                <!-- CARD 2: PROYEK TUGAS AKHIR -->
+                <article data-category="project" class="portfolio-card group bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500 shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-navy-900 text-gold-400">
+                                Proyek Tugas Akhir
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">2026</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-gold-600 transition-colors">
+                            Sistem Monitoring & Disposisi Pengaduan Admin Cabang
+                        </h3>
+                        <p class="text-xs font-semibold text-navy-700 mt-1">
+                            Modul Mobile Banyu Digital • PDAM Indramayu
+                        </p>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Membangun fitur mobile khusus Admin Cabang untuk memantau pengaduan pelanggan secara <em>real-time</em>, mendisposisikan tugas ke petugas lapangan, dan melacak progres penyelesaian demi meningkatkan kecepatan respon layanan.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Dart / Flutter</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Real-time Tracking</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">System Analysis</span>
+                    </div>
+                </article>
+
+                <!-- CARD 3: PENGALAMAN KERJA BPS -->
+                <article data-category="work" class="portfolio-card group bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500 shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-navy-900">
+                                Pengalaman Kerja
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">Agu – Sep 2026</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-gold-600 transition-colors">
+                            Mitra Petugas Pendataan Lapangan (SAKERNAS)
+                        </h3>
+                        <p class="text-xs font-semibold text-navy-700 mt-1">
+                            Badan Pusat Statistik (BPS) Kab. Indramayu
+                        </p>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Melaksanakan wawancara langsung ke rumah tangga responden pada Survei Angkatan Kerja Nasional, menginput data ketenagakerjaan melalui aplikasi resmi BPS, serta menjaga akurasi dan validitas data sesuai standar nasional.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Validasi Data</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Komunikasi Publik</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Manajemen Waktu</span>
+                    </div>
+                </article>
+
+                <!-- CARD 4: PENGALAMAN KERJA PKL IT SUPPORT -->
+                <article data-category="work" class="portfolio-card group bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500 shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-navy-900">
+                                Pengalaman Kerja (PKL)
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">Okt 2022 – Jan 2023</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-gold-600 transition-colors">
+                            IT Support & Pemeliharaan Infrastruktur Lab
+                        </h3>
+                        <p class="text-xs font-semibold text-navy-700 mt-1">
+                            Universitas AMIK Purnama Niaga Indramayu
+                        </p>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Bertanggung jawab penuh atas operasional laboratorium komputer: melakukan troubleshooting, pembongkaran & perakitan perangkat keras (PC), optimalisasi tata letak jaringan lab, serta dukungan teknis langsung untuk dosen saat perkuliahan.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Hardware Repair</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Troubleshooting PC</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">IT Support</span>
+                    </div>
+                </article>
+
+                <!-- CARD 5: PENCAPAIAN PEMATERI LKMM-TD -->
+                <article data-category="project" class="portfolio-card group bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500 shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-gold-500/15 text-gold-600">
+                                Pembicara & Mentoring
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">2025</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-gold-600 transition-colors">
+                            Pemateri Latihan Keterampilan Manajemen Mahasiswa (LKMM-TD)
+                        </h3>
+                        <p class="text-xs font-semibold text-navy-700 mt-1">
+                            Himpunan Mahasiswa Teknik Informatika (HMTI) Polindra
+                        </p>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Dipercaya merancang dan menyampaikan materi mengenai manajemen waktu, tata kelola organisasi, dan dasar kepemimpinan bagi mahasiswa baru sebagai kontribusi nyata dalam regenerasi kepemimpinan kampus.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Public Speaking</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Leadership</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Mentoring</span>
+                    </div>
+                </article>
+
+                <!-- CARD 6: ORGANISASI & KEPEMIMPINAN -->
+                <article data-category="project" class="portfolio-card group bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500 shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-navy-900 text-gold-400">
+                                Kepemimpinan Organisasi
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">2023 – 2026</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-gold-600 transition-colors">
+                            Wakil Ketua Himpunan & Humas Komunitas Mapala
+                        </h3>
+                        <p class="text-xs font-semibold text-navy-700 mt-1">
+                            Politeknik Negeri Indramayu
+                        </p>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Mengkoordinasikan program kerja internal himpunan mahasiswa serta menjalin komunikasi eksternal sebagai Hubungan Masyarakat di Komunitas Mahasiswa Pencinta Alam Polindra.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Teamwork</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Public Relations</span>
+                        <span class="px-2.5 py-1 rounded-md bg-navy-50 text-navy-900 text-[11px] font-semibold">Problem Solving</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MY SKILLS (BADGE SECTION) ================= -->
+    <section id="skills" class="py-20 bg-white border-t border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Kompetensi Teknis & Non-Teknis</span>
+                <h2 class="font-display text-3xl font-extrabold text-navy-900 mt-1">
+                    Keahlian & Teknologi (Tech Stack)
+                </h2>
+                <div class="w-16 h-1 bg-gold-500 rounded-full mx-auto mt-3"></div>
+                <p class="text-sm text-slate-600 mt-4">
+                    Kombinasi kemampuan pengembangan aplikasi modern, infrastruktur IT, hingga keterampilan komunikasi dan kepemimpinan profesional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Kategori 1: Mobile & Web Development -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-navy-900/30 transition-colors">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-500 flex items-center justify-center">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-900">Mobile & Web Dev</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white border border-navy-900 shadow-xs">Flutter</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white border border-navy-900 shadow-xs">Dart</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white border border-navy-900 shadow-xs">Laravel</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">PHP</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">JavaScript</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">HTML5 & CSS</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">REST API</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Tools, IT Support & Office -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-navy-900/30 transition-colors">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-500 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-900">Tools & IT Support</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold-500/15 text-navy-900 border border-gold-500/40">Git & GitHub</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold-500/15 text-navy-900 border border-gold-500/40">IT Support & Hardware PC</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Microsoft Word</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Microsoft Excel</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Microsoft PowerPoint</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Microsoft Office Suite</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 3: Soft Skills & Leadership -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-navy-900/30 transition-colors">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-500 flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-900">Soft Skills</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-gold-400 border border-navy-900">Kepemimpinan (Leadership)</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-gold-400 border border-navy-900">Public Speaking</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Kolaborasi Tim</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Komunikasi Persuasif</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Manajemen Waktu</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-navy-900 border border-slate-300 hover:border-gold-500 transition-colors">Ketelitian Data</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <!-- Aksen Geometris Gold -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Info Kontak -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Mari Terhubung</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 leading-tight">
+                            Siap Berkontribusi di Tim & Proyek Anda.
+                        </h2>
+                        <div class="w-16 h-1 bg-gold-500 rounded-full mt-4"></div>
+                    </div>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Tertarik berdiskusi mengenai posisi <strong>Full Stack Developer, Mobile/Web Developer, IT Support</strong>, atau kolaborasi pengembangan sistem? Jangan ragu untuk menghubungi saya langsung melalui kontak di bawah ini.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Email -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-navy-800/80 border border-navy-700 hover:border-gold-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs text-slate-400">Email</p>
+                                <a href="mailto:qoerulanwar7@gmail.com" class="text-sm sm:text-base font-semibold text-white hover:text-gold-400 truncate block">
+                                    qoerulanwar7@gmail.com
+                                </a>
+                            </div>
+                            <button onclick="copyText('qoerulanwar7@gmail.com', 'Email')" title="Salin Email" class="p-2 rounded-lg text-slate-400 hover:text-gold-400 hover:bg-navy-900 transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- WhatsApp / Telepon -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-navy-800/80 border border-navy-700 hover:border-gold-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs text-slate-400">Telepon / WhatsApp</p>
+                                <a href="https://wa.me/6281311724393" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-semibold text-white hover:text-gold-400 block">
+                                    +62 813-1172-4393
+                                </a>
+                            </div>
+                            <button onclick="copyText('081311724393', 'Nomor Telepon')" title="Salin Nomor" class="p-2 rounded-lg text-slate-400 hover:text-gold-400 hover:bg-navy-900 transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Alamat -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-navy-800/80 border border-navy-700">
+                            <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Alamat</p>
+                                <p class="text-sm font-medium text-slate-200 leading-snug mt-0.5">
+                                    Jl. Cimanuk Hilir RT 16 RW 06, Desa Pagirikan, Kec. Pasekan, Kab. Indramayu, Jawa Barat
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Kirim Pesan Langsung ke WhatsApp / Email -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold-500/20">
+                        <h3 class="font-display font-bold text-xl text-navy-900 mb-1">Kirim Pesan Cepat</h3>
+                        <p class="text-xs text-slate-500 mb-6">Pesan Anda akan langsung diteruskan ke WhatsApp atau Email saya.</p>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold text-navy-900 mb-1.5">Nama Lengkap *</label>
+                                    <input type="text" id="sender-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-navy-900 focus:bg-white transition-colors">
+                                </div>
+                                <div>
+                                    <label for="sender-company" class="block text-xs font-semibold text-navy-900 mb-1.5">Instansi / Perusahaan</label>
+                                    <input type="text" id="sender-company" placeholder="Contoh: PT Teknologi Nusantara" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-navy-900 focus:bg-white transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-semibold text-navy-900 mb-1.5">Keperluan *</label>
+                                <select id="sender-subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-navy-900 focus:bg-white transition-colors">
+                                    <option value="Rekrutmen Full Stack / Mobile / Web Developer">Rekrutmen Full Stack / Mobile / Web Developer</option>
+                                    <option value="Rekrutmen IT Support">Rekrutmen IT Support</option>
+                                    <option value="Pembuatan Aplikasi Mobile / Website">Pembuatan Aplikasi Mobile / Website</option>
+                                    <option value="Diskusi & Networking">Diskusi & Networking</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold text-navy-900 mb-1.5">Pesan *</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Tuliskan detail tawaran kerja atau proyek yang ingin didiskusikan..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-navy-900 focus:bg-white transition-colors"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-navy-900/20">
+                                    <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                                    <span>Kirim via WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="sendViaEmail()" class="py-3.5 px-6 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                    <span>Kirim via Email</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-navy-950 text-slate-400 py-8 border-t border-navy-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-white text-sm">Moh Qoerul Anwar</span>
+                <span class="text-gold-500">•</span>
+                <span>D3 Teknik Informatika Polindra</span>
+            </div>
+            <p>&copy; <span id="current-year"></span> Hak Cipta Dilindungi. Dibangun dengan HTML5 & Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Pengganti alert() untuk interaksi salin kontak) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-gold-500/40 flex items-center gap-2.5 text-xs font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+            <span id="toast-message">Berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERACTIVITY ================= -->
+    <script>
+        // 1. Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // 2. Set Tahun Dinamis di Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 3. Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile saat link diklik
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 4. Filter Interaktif Kartu Pengalaman & Proyek
+        function filterCards(category, btnElement) {
+            // Update tampilan tombol aktif
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white');
+                btn.classList.add('text-slate-600');
+            });
+            btnElement.classList.add('bg-navy-900', 'text-white');
+            btnElement.classList.remove('text-slate-600');
+
+            // Filter kartu berdasarkan atribut data-category
+            const cards = document.querySelectorAll('.portfolio-card');
+            cards.forEach(card => {
+                const cardCategories = card.getAttribute('data-category');
+                if (category === 'all' || cardCategories.includes(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Fungsi Salin Kontak ke Clipboard dengan Toast Notification
+        function copyText(text, label) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`${label} (${text}) berhasil disalin!`);
+            }).catch(() => {
+                showToast(`Silakan salin manual: ${text}`);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 6. Handler Form Kontak (WhatsApp & Email)
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const company = document.getElementById('sender-company').value.trim();
+            const subject = document.getElementById('sender-subject').value;
+            const message = document.getElementById('sender-message').value.trim();
+
+            const companyInfo = company ? ` dari *${company}*` : '';
+            const waText = `Halo Mas Moh Qoerul Anwar,%0A%0ASaya *${name}*${companyInfo}.%0A*Keperluan:* ${subject}%0A%0A*Pesan:*%0A${encodeURIComponent(message)}`;
+            
+            window.open(`https://wa.me/6281311724393?text=${waText}`, '_blank', 'noopener,noreferrer');
+        });
+
+        function sendViaEmail() {
+            const name = document.getElementById('sender-name').value.trim();
+            const company = document.getElementById('sender-company').value.trim();
+            const subject = document.getElementById('sender-subject').value;
+            const message = document.getElementById('sender-message').value.trim();
+
+            if (!name || !message) {
+                showToast('Mohon isi Nama Lengkap dan Pesan terlebih dahulu.');
+                return;
+            }
+
+            const companyInfo = company ? ` (${company})` : '';
+            const emailSubject = encodeURIComponent(`[Portofolio] ${subject} - ${name}${companyInfo}`);
+            const emailBody = encodeURIComponent(`Halo Moh Qoerul Anwar,\n\nNama: ${name}${companyInfo}\nKeperluan: ${subject}\n\nPesan:\n${message}`);
+            
+            window.location.href = `mailto:qoerulanwar7@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+        }
+    </script>
+</body>
+</html>
